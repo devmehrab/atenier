@@ -1,0 +1,14 @@
+import { MetadataRoute } from 'next';
+
+export default function robots(): MetadataRoute.Robots {
+  const baseUrl = 'https://atenier.com'; // আপনার আসল ডোমেইন দিয়ে রিপ্লেস করুন
+
+  return {
+    rules: {
+      userAgent: '*', // সব সার্চ ইঞ্জিন ক্রলারকে (যেমন: Googlebot, Bingbot) অ্যালাও করছে
+      allow: '/',     // ওয়েবসাইটের হোমপেজ এবং এর আন্ডারের সব ফাইল ক্রল করার পারমিশন
+      disallow: '/private/', // যদি কোনো সিক্রেট বা প্রাইভেট ডিরেক্টরি থাকে, তবে সেটি ক্রল করা বন্ধ করবে
+    },
+    sitemap: `${baseUrl}/sitemap.xml`, // গুগলকে সাইটম্যাপের লোকেশন দেখিয়ে দিচ্ছে
+  };
+}
